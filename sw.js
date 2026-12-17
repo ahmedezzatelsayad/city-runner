@@ -1,5 +1,5 @@
 /* عدّاء المدينة - service worker */
-const CACHE = 'runner-v1';
+const CACHE = 'runner-v2';
 const ASSETS = [
   './',
   'index.html',

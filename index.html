@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>عدّاء المدينة</title>
-<meta name="description" content="لعبة جري سريعة بالعربي: اجمع علب الطاقة، اقفز وانحنِ، والسرعة بتزيد.">
+<meta name="description" content="لعبة جري بالعربي: مستويات وأهداف، علب طاقة، قفز وانحناء، وشخصيات تفتحها.">
 <meta name="theme-color" content="#070c22">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,49 +19,91 @@
 <div id="app">
   <canvas id="game"></canvas>
 
-  <div id="hud">
-    <div class="hud-side">
-      <div id="hearts" aria-label="المحاولات">♥♥♥</div>
-      <div id="best-line">أفضل: <span id="best">0</span></div>
+  <div id="hud" hidden>
+    <div class="hud-row">
+      <div class="hud-right">
+        <div id="levelName">المستوى ١</div>
+        <div id="hearts">♥♥♥</div>
+      </div>
+      <div class="hud-mid">
+        <div class="hud-score"><span id="score">0</span></div>
+        <div class="hud-sub"><span id="cansHud">0</span> علبة · <span id="coinHud">0</span> عملة</div>
+      </div>
+      <div class="hud-left">
+        <button id="pauseBtn" class="mini" type="button" aria-label="إيقاف مؤقت">❚❚</button>
+      </div>
     </div>
-    <div class="hud-score"><span id="score">0</span></div>
-    <div class="hud-side hud-btns">
-      <button id="pauseBtn" class="mini" type="button" aria-label="إيقاف مؤقت">❚❚</button>
-      <button id="muteBtn" class="mini" type="button" aria-label="الصوت">♪</button>
+    <div class="bar">
+      <div class="bar-fill" id="progressFill"></div>
+      <div class="bar-label" id="progressText">٠ / ٣٠٠ م</div>
     </div>
+    <div id="combo" class="combo" hidden></div>
   </div>
 
   <div id="flash" aria-live="polite"></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="hitFlash"></div>
 
-  <div id="controls">
+  <div id="controls" hidden>
     <button id="jumpBtn" class="ctrl" type="button">قفزة <span class="arrow">▲</span></button>
     <button id="slideBtn" class="ctrl" type="button">انحناء <span class="arrow">▼</span></button>
   </div>
 
-  <div id="overlay">
-    <section id="panelStart" class="panel">
-      <h1>عدّاء المدينة</h1>
-      <p class="tag">اجمع علب الطاقة، اقفز فوق الحواجز، وانحنِ تحت اللوحات. كل ما تجري أسرع، الإيقاع يزيد.</p>
-      <ul class="tips">
-        <li><b>قفزة</b> — دوس على الشاشة أو زر «قفزة».</li>
-        <li><b>انحناء</b> — اسحب لتحت أو زر «انحناء».</li>
-        <li>٣ محاولات. علب متتالية بدون خبطة بتضاعف النقاط.</li>
-      </ul>
-      <p class="best-line">أفضل نتيجة: <b id="startBest">0</b></p>
-      <button id="startBtn" class="primary" type="button">ابدأ الجري</button>
+  <div id="screens">
+    <section id="screenHome" class="screen">
+      <div class="brand">
+        <h1>عدّاء المدينة</h1>
+        <p class="tag">اجمع علب الطاقة، اقفز وانحنِ، وخلّص المستويات واحد ورا التاني.</p>
+      </div>
+      <div class="wallet"><span class="coin">◉</span> <b id="homeCoins">0</b> عملة</div>
+      <div class="home-actions">
+        <button id="playBtn" class="primary" type="button">العب</button>
+        <button id="levelsBtn" class="ghost" type="button">المستويات</button>
+        <button id="charsBtn" class="ghost" type="button">الشخصيات</button>
+      </div>
+      <div class="home-foot">
+        <span id="homeProgress">٠ مستوى مفتوح</span>
+        <button id="muteBtn" class="mini" type="button" aria-label="الصوت">♪</button>
+      </div>
     </section>
 
-    <section id="panelOver" class="panel" hidden>
-      <h2>خلصت الجولة</h2>
-      <div class="score-big"><span id="finalScore">0</span><small>نقطة</small></div>
-      <p class="best-line">أفضل نتيجة: <b id="finalBest">0</b></p>
-      <p id="newBest" class="new-best" hidden>رقم قياسي جديد!</p>
-      <button id="againBtn" class="primary" type="button">تاني</button>
+    <section id="screenLevels" class="screen" hidden>
+      <header class="screen-head">
+        <h2>المستويات</h2>
+        <button class="mini closeBtn" type="button" data-close="levels">✕</button>
+      </header>
+      <div id="levelsGrid" class="grid"></div>
     </section>
 
-    <section id="panelPause" class="panel" hidden>
+    <section id="screenChars" class="screen" hidden>
+      <header class="screen-head">
+        <h2>الشخصيات</h2>
+        <button class="mini closeBtn" type="button" data-close="chars">✕</button>
+      </header>
+      <div class="wallet small"><span class="coin">◉</span> <b id="charsCoins">0</b> عملة</div>
+      <div id="charsGrid" class="grid chars"></div>
+    </section>
+
+    <section id="screenPause" class="screen card" hidden>
       <h2>وقفة</h2>
       <button id="resumeBtn" class="primary" type="button">كمّل</button>
+      <button id="restartBtn" class="ghost" type="button">من الأول</button>
+      <button id="quitBtn" class="ghost" type="button">اخرج للمستويات</button>
+    </section>
+
+    <section id="screenComplete" class="screen card" hidden>
+      <h2 id="completeTitle">المستوى خلص!</h2>
+      <div id="starRow" class="stars">★★★</div>
+      <div class="lines" id="completeLines"></div>
+      <button id="nextBtn" class="primary" type="button">المستوى الجاي</button>
+      <button id="againBtn" class="ghost" type="button">أعِد المستوى</button>
+    </section>
+
+    <section id="screenFail" class="screen card" hidden>
+      <h2 id="failTitle">خسرت الجولة</h2>
+      <div class="lines" id="failLines"></div>
+      <button id="retryBtn" class="primary" type="button">حاول تاني</button>
+      <button id="failLevelsBtn" class="ghost" type="button">المستويات</button>
     </section>
   </div>
 </div>
