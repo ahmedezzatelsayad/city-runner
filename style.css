@@ -1,0 +1,88 @@
+:root{
+  --gold:#ffc94d; --teal:#2ee6c4; --ink:#070c22; --paper:#eaf0ff;
+  --panel:rgba(13,20,44,.86);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);
+  font-family:-apple-system,"SF Arabic","Segoe UI",system-ui,"Noto Naskh Arabic",sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+#app{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;display:block;touch-action:none}
+
+#hud{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  pointer-events:none;font-variant-numeric:tabular-nums;
+}
+.hud-side{display:flex;flex-direction:column;gap:4px;min-width:76px}
+#hearts{font-size:20px;letter-spacing:3px;color:#ff5a6e;line-height:1}
+#best-line{font-size:12px;color:#9fb0d8}
+.hud-score{font-size:34px;font-weight:800;line-height:1;color:var(--paper);text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hud-score small{font-size:13px;font-weight:600;color:var(--gold);margin-inline-start:4px}
+.hud-btns{flex-direction:row;gap:8px;justify-content:flex-end;pointer-events:auto}
+.mini{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(16,24,52,.62);color:var(--paper);font-size:14px;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.mini:active{background:rgba(46,230,196,.28)}
+
+#flash{
+  position:absolute;top:34%;left:0;right:0;z-index:4;text-align:center;
+  font-size:26px;font-weight:800;color:var(--gold);opacity:0;transform:scale(.9);
+  transition:opacity .18s ease,transform .18s ease;pointer-events:none;
+  text-shadow:0 4px 18px rgba(0,0,0,.6);
+}
+#flash.on{opacity:1;transform:scale(1)}
+
+#controls{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:0 14px calc(env(safe-area-inset-bottom,0px) + 16px);
+  display:flex;gap:12px;
+}
+.ctrl{
+  flex:1;height:76px;border-radius:24px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(16,24,52,.55);color:var(--paper);font-family:inherit;
+  font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .06s ease,background .12s ease;
+}
+.ctrl .arrow{font-size:14px;color:var(--teal)}
+.ctrl:active{transform:scale(.97);background:rgba(46,230,196,.22)}
+
+#overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px}
+#overlay[hidden]{display:none}
+.panel{
+  width:100%;max-width:340px;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));
+  border-radius:26px;background:var(--panel);border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:center;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.panel[hidden]{display:none}
+.panel h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px;color:var(--gold)}
+.panel h2{margin:0 0 10px;font-size:23px}
+.tag{margin:0 0 16px;font-size:14px;line-height:1.7;color:#c3cfea}
+.tips{margin:0 0 16px;padding:0;list-style:none;text-align:start;font-size:13.5px;line-height:1.9;color:#c3cfea}
+.tips li{padding-inline-start:16px;position:relative}
+.tips li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--teal)}
+.tips b{color:var(--paper)}
+.best-line{margin:0 0 14px;font-size:13px;color:#9fb0d8}
+.best-line b{color:var(--gold)}
+.primary{
+  width:100%;height:56px;border-radius:18px;border:0;font-family:inherit;font-size:19px;font-weight:800;
+  background:linear-gradient(180deg,#ffe08a,#ffc94d);color:#241a00;
+  box-shadow:0 10px 24px rgba(255,201,77,.28);
+}
+.primary:active{transform:scale(.98)}
+.score-big{font-size:56px;font-weight:900;line-height:1;color:var(--paper);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.score-big small{font-size:16px;color:var(--gold);margin-inline-start:6px}
+.new-best{margin:0 0 12px;color:var(--teal);font-weight:700;font-size:14px}
+@media (max-height:700px){
+  .panel{padding:18px 16px}
+  .tips{line-height:1.7;font-size:12.5px}
+  .ctrl{height:66px}
+}

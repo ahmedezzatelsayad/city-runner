@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>عدّاء المدينة</title>
+<meta name="description" content="لعبة جري سريعة بالعربي: اجمع علب الطاقة، اقفز وانحنِ، والسرعة بتزيد.">
+<meta name="theme-color" content="#070c22">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عدّاء المدينة">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-side">
+      <div id="hearts" aria-label="المحاولات">♥♥♥</div>
+      <div id="best-line">أفضل: <span id="best">0</span></div>
+    </div>
+    <div class="hud-score"><span id="score">0</span></div>
+    <div class="hud-side hud-btns">
+      <button id="pauseBtn" class="mini" type="button" aria-label="إيقاف مؤقت">❚❚</button>
+      <button id="muteBtn" class="mini" type="button" aria-label="الصوت">♪</button>
+    </div>
+  </div>
+
+  <div id="flash" aria-live="polite"></div>
+
+  <div id="controls">
+    <button id="jumpBtn" class="ctrl" type="button">قفزة <span class="arrow">▲</span></button>
+    <button id="slideBtn" class="ctrl" type="button">انحناء <span class="arrow">▼</span></button>
+  </div>
+
+  <div id="overlay">
+    <section id="panelStart" class="panel">
+      <h1>عدّاء المدينة</h1>
+      <p class="tag">اجمع علب الطاقة، اقفز فوق الحواجز، وانحنِ تحت اللوحات. كل ما تجري أسرع، الإيقاع يزيد.</p>
+      <ul class="tips">
+        <li><b>قفزة</b> — دوس على الشاشة أو زر «قفزة».</li>
+        <li><b>انحناء</b> — اسحب لتحت أو زر «انحناء».</li>
+        <li>٣ محاولات. علب متتالية بدون خبطة بتضاعف النقاط.</li>
+      </ul>
+      <p class="best-line">أفضل نتيجة: <b id="startBest">0</b></p>
+      <button id="startBtn" class="primary" type="button">ابدأ الجري</button>
+    </section>
+
+    <section id="panelOver" class="panel" hidden>
+      <h2>خلصت الجولة</h2>
+      <div class="score-big"><span id="finalScore">0</span><small>نقطة</small></div>
+      <p class="best-line">أفضل نتيجة: <b id="finalBest">0</b></p>
+      <p id="newBest" class="new-best" hidden>رقم قياسي جديد!</p>
+      <button id="againBtn" class="primary" type="button">تاني</button>
+    </section>
+
+    <section id="panelPause" class="panel" hidden>
+      <h2>وقفة</h2>
+      <button id="resumeBtn" class="primary" type="button">كمّل</button>
+    </section>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
